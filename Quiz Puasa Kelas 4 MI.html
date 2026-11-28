@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Puasa Kelas 4 MI</title>
+<style>
+:root{--bg:#e6f5f1;--card:#fff;--ink:#17352a;--muted:#587068;--line:#cfe3dc;--pri:#12805c;--onpri:#fff;--sun:#f6b93b;--sky:#d4eefa;--ok:#1b7a4a;--okbg:#dff3e7;--bad:#b3392f;--badbg:#fbe4e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1d19;--card:#172b25;--ink:#eaf3ee;--muted:#9fb8ae;--line:#2b443b;--pri:#4fcf9f;--onpri:#08191a;--sun:#e3ae35;--sky:#1d3a47;--ok:#74dba7;--okbg:#17382a;--bad:#f39088;--badbg:#3c2220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1d19;--card:#172b25;--ink:#eaf3ee;--muted:#9fb8ae;--line:#2b443b;--pri:#4fcf9f;--onpri:#08191a;--sun:#e3ae35;--sky:#1d3a47;--ok:#74dba7;--okbg:#17382a;--bad:#f39088;--badbg:#3c2220;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:1.9rem;line-height:1.15;margin:.3em 0}
+h2{font-size:1.25rem;line-height:1.35;margin:.3em 0 .8em}
+p{margin:.4em 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+.muted{color:var(--muted);font-size:.92rem}
+.hero{text-align:center}
+.hero svg{width:100%;max-width:340px;height:auto}
+button,select,input{font:inherit;color:inherit}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--pri);color:var(--onpri);font-weight:700;font-size:1.05rem;cursor:pointer;margin-top:12px}
+.btn.alt{background:var(--sun);color:#3b2a00}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role{padding:18px 8px;border:2px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;text-align:center;font-weight:700;font-size:1.05rem}
+.role i{display:block;font-size:2.4rem;font-style:normal}
+.role:hover{border-color:var(--pri)}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:1rem}
+.kelas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kelas button{padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:1.1rem;cursor:pointer}
+.kelas button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.err{color:var(--bad);font-size:.9rem;margin-top:6px;min-height:1.2em}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.pic{display:flex;align-items:center;justify-content:center;height:150px;border-radius:16px;background:var(--sky);font-size:5.5rem;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin:9px 0;background:var(--card);border:2px solid var(--line);border-radius:14px;font-size:1.02rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--sky);font-size:.96rem}
+.score{font-size:3.4rem;font-weight:800;color:var(--pri);line-height:1;text-align:center}
+.stars{text-align:center;font-size:2rem;margin:6px 0}
+.hide{display:none}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--pri)}
+.row{border-top:1px solid var(--line);padding:10px 0}
+.row .h{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.tag{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--sky);font-size:.85rem;margin-left:6px}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:.92rem}
+.ans{font-size:.9rem;padding:6px 0;border-top:1px dashed var(--line)}
+.ans.ok b{color:var(--ok)}.ans.bad b{color:var(--bad)}
+.del{border:0;background:none;color:var(--bad);font-weight:700;cursor:pointer;font-size:.88rem;padding:4px 0}
+.bounce{animation:b .5s}
+@keyframes b{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.bounce{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="s-role">
+  <div class="hero">
+    <svg viewBox="0 0 340 170" role="img" aria-label="Masjid dengan bulan sabit dan bintang">
+      <rect width="340" height="170" rx="20" fill="#16507a"/>
+      <path d="M262 28a22 22 0 1 0 14 38a17 17 0 1 1-14-38z" fill="#f6b93b"/>
+      <g fill="#f6e08a"><circle cx="60" cy="34" r="3"/><circle cx="110" cy="60" r="2.5"/><circle cx="210" cy="30" r="3"/><circle cx="300" cy="90" r="2.5"/><circle cx="30" cy="90" r="2"/></g>
+      <rect x="110" y="104" width="120" height="66" fill="#f4efe0"/>
+      <path d="M125 104a45 45 0 0 1 90 0z" fill="#12805c"/>
+      <rect x="168" y="46" width="4" height="14" fill="#f6b93b"/>
+      <circle cx="170" cy="44" r="4" fill="#f6b93b"/>
+      <rect x="78" y="70" width="22" height="100" fill="#f4efe0"/><path d="M78 70l11-22 11 22z" fill="#12805c"/>
+      <rect x="240" y="70" width="22" height="100" fill="#f4efe0"/><path d="M240 70l11-22 11 22z" fill="#12805c"/>
+      <path d="M152 170v-28a18 18 0 0 1 36 0v28z" fill="#16507a"/>
+      <rect x="0" y="162" width="340" height="8" fill="#0d3a59"/>
+    </svg>
+    <h1>Quiz Puasa</h1>
+    <p class="muted">Kelas 4 MI. Siapa kamu hari ini?</p>
+  </div>
+  <div class="roles">
+    <button class="role" id="r-siswa"><i>🎒</i>Siswa</button>
+    <button class="role" id="r-guru"><i>👩‍🏫</i>Guru</button>
+  </div>
+</section>
+
+<section id="s-form" class="hide">
+  <div class="card">
+    <h2>Isi datamu dulu ya</h2>
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" type="text" maxlength="40" autocomplete="off" placeholder="Contoh: Aisyah">
+    <label>Kelas</label>
+    <div class="kelas"><button type="button" data-k="4A">4A</button><button type="button" data-k="4B">4B</button></div>
+    <div class="err" id="f-err"></div>
+    <button class="btn" id="mulai">Mulai quiz</button>
+    <button class="btn ghost" data-back>Kembali</button>
+  </div>
+</section>
+
+<section id="s-quiz" class="hide">
+  <div class="top"><span id="no"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pg"></i></div>
+  <div class="card">
+    <div class="pic" id="pic" aria-hidden="true"></div>
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+    <div id="exp" class="exp hide"></div>
+    <button class="btn hide" id="next">Lanjut</button>
+  </div>
+</section>
+
+<section id="s-end" class="hide">
+  <div class="card">
+    <p class="muted" id="who" style="text-align:center"></p>
+    <div class="stars" id="stars"></div>
+    <div class="score" id="fin"></div>
+    <p id="msg" style="text-align:center"></p>
+    <p class="muted" id="save" style="text-align:center"></p>
+    <button class="btn" id="again">Main lagi</button>
+    <button class="btn ghost" data-back>Selesai</button>
+  </div>
+</section>
+
+<section id="s-pass" class="hide">
+  <div class="card">
+    <h2>Masuk sebagai guru</h2>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="off" placeholder="Masukkan password">
+    <div class="err" id="pw-err"></div>
+    <button class="btn" id="pw-ok">Masuk</button>
+    <button class="btn ghost" data-back>Kembali</button>
+  </div>
+</section>
+
+<section id="s-guru" class="hide">
+  <div class="card">
+    <h2>Hasil siswa</h2>
+    <p class="muted" id="g-note">Memuat data…</p>
+    <div id="g-body" class="hide">
+      <div class="kelas" id="g-filter"><button data-f="all" class="on">Semua</button><button data-f="4A">4A</button><button data-f="4B">4B</button></div>
+      <div class="stat" style="margin-top:14px"><div><b id="g-n">0</b>pengerjaan</div><div><b id="g-avg">0</b>rata-rata</div><div><b id="g-max">0</b>tertinggi</div></div>
+      <div id="g-list" style="margin-top:10px"></div>
+    </div>
+    <button class="btn ghost" data-back>Kembali</button>
+  </div>
+</section>
+</main>
+
+<script>
+var Q=[
+{p:"🌙",q:"Hukum puasa di bulan Ramadan bagi muslim yang sudah baligh adalah…",o:["Sunnah","Wajib","Mubah","Haram"],a:1,e:"Puasa Ramadan hukumnya wajib, karena termasuk rukun Islam yang ke-4."},
+{p:"🌅",q:"Puasa dimulai sejak terbit fajar. Waktu ini disebut waktu…",o:["Subuh","Zuhur","Asar","Isya"],a:0,e:"Puasa dimulai sejak masuk waktu Subuh (terbit fajar)."},
+{p:"🌇",q:"Kita boleh berbuka puasa ketika…",o:["Waktu Zuhur tiba","Matahari terbenam (azan Magrib)","Sudah lapar sekali","Teman sudah berbuka"],a:1,e:"Waktu berbuka adalah saat matahari terbenam, ditandai azan Magrib."},
+{p:"🍚",q:"Makan sahur sebelum puasa hukumnya…",o:["Wajib","Haram","Sunnah","Makruh"],a:2,e:"Sahur hukumnya sunnah dan membawa berkah. Nabi Muhammad SAW menganjurkannya."},
+{p:"🍽️",q:"Mana yang membatalkan puasa?",o:["Menggosok gigi","Makan dan minum dengan sengaja","Berwudu","Tidur siang"],a:1,e:"Makan dan minum dengan sengaja membatalkan puasa. Tiga pilihan lainnya tidak membatalkan."},
+{p:"🤔",q:"Dina lupa, lalu makan roti saat berpuasa. Apa yang harus Dina lakukan?",o:["Puasanya batal","Berhenti makan dan melanjutkan puasa, puasanya tetap sah","Membayar denda","Mengulang puasa besok"],a:1,e:"Makan karena lupa tidak membatalkan puasa. Setelah ingat, Dina langsung berhenti dan melanjutkan puasa."},
+{p:"🌴",q:"Makanan yang disunnahkan untuk berbuka puasa adalah…",o:["Kurma","Permen","Es krim","Keripik"],a:0,e:"Rasulullah SAW berbuka dengan kurma, dan jika tidak ada, dengan air."},
+{p:"🤲",q:"Tujuan utama berpuasa agar kita menjadi orang yang…",o:["Kuat","Kaya","Bertakwa","Terkenal"],a:2,e:"QS. Al-Baqarah ayat 183 menyebut puasa agar kita bertakwa."},
+{p:"💚",q:"Saat berpuasa, kita belajar sifat…",o:["Marah","Sabar","Malas","Pelit"],a:1,e:"Puasa melatih kita sabar menahan lapar, haus, dan emosi, serta jujur dan peduli sesama."},
+{p:"🎉",q:"Hari raya yang kita rayakan setelah selesai puasa Ramadan adalah…",o:["Iduladha","Maulid Nabi","Idulfitri","Isra Mikraj"],a:2,e:"Setelah Ramadan, umat Islam merayakan Idulfitri. Pada hari raya, kita diharamkan berpuasa."}
+];
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+var S=["s-role","s-form","s-quiz","s-end","s-pass","s-guru"];
+function go(id){S.forEach(function(x){$(x).classList.toggle("hide",x!==id)});window.scrollTo(0,0)}
+var nama="",kelas="",i=0,sc=0,ans=[],db=null,usr=null,uid=null,rows=[],filt="all",unsub=null;
+
+if(window.claude&&window.claude.use){
+window.claude.use("db").then(function(d){db=d}).catch(function(){});
+window.claude.use("user").then(function(u){usr=u;if(u)u.id().then(function(x){uid=x}).catch(function(){})}).catch(function(){});
+}
+
+document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(){go("s-role")}});
+$("r-siswa").onclick=function(){go("s-form")};
+document.querySelectorAll(".kelas [data-k]").forEach(function(b){b.onclick=function(){
+  kelas=b.getAttribute("data-k");
+  document.querySelectorAll(".kelas [data-k]").forEach(function(x){x.classList.toggle("on",x===b)});
+  $("f-err").textContent="";
+}});
+$("nama").oninput=function(){$("f-err").textContent=""};
+$("mulai").onclick=function(){
+  var n=$("nama").value.trim();
+  if(!n){$("f-err").textContent="Tulis namamu dulu ya.";return}
+  if(!kelas){$("f-err").textContent="Pilih kelas 4A atau 4B.";return}
+  nama=n;start();
+};
+function start(){i=0;sc=0;ans=[];go("s-quiz");render()}
+function render(){
+  var d=Q[i];
+  $("no").textContent="Soal "+(i+1)+" dari "+Q.length;
+  $("sc").textContent="Skor: "+sc;
+  $("pg").style.width=(i/Q.length*100)+"%";
+  $("pic").textContent=d.p;
+  $("q").textContent=d.q;
+  $("exp").classList.add("hide");$("next").classList.add("hide");
+  var box=$("opts");box.innerHTML="";
+  d.o.forEach(function(t,k){
+    var b=el("button","opt",String.fromCharCode(65+k)+". "+t);
+    b.onclick=function(){pick(k)};box.appendChild(b);
+  });
+}
+function pick(k){
+  var d=Q[i],bs=$("opts").children;
+  for(var j=0;j<bs.length;j++){bs[j].disabled=true}
+  bs[d.a].classList.add("ok","bounce");
+  if(k===d.a)sc++;else bs[k].classList.add("bad");
+  ans.push(k);
+  $("sc").textContent="Skor: "+sc;
+  $("exp").textContent=(k===d.a?"Benar, hebat! ":"Belum tepat. ")+d.e;
+  $("exp").classList.remove("hide");
+  $("next").textContent=i===Q.length-1?"Lihat hasil":"Lanjut";
+  $("next").classList.remove("hide");
+  $("pg").style.width=((i+1)/Q.length*100)+"%";
+}
+$("next").onclick=function(){i++;if(i>=Q.length)finish();else render()};
+$("again").onclick=function(){start()};
+function finish(){
+  var pts=sc*10;
+  $("who").textContent=nama+" · Kelas "+kelas;
+  $("stars").textContent=pts>=90?"⭐⭐⭐":pts>=70?"⭐⭐":pts>=50?"⭐":"💪";
+  $("fin").textContent=pts;
+  $("msg").textContent=sc+" dari "+Q.length+" soal benar. "+(pts>=90?"Luar biasa!":pts>=70?"Bagus sekali!":pts>=50?"Cukup baik, ayo belajar lagi.":"Jangan menyerah, coba lagi ya.");
+  $("save").textContent="Mengirim hasil ke guru…";
+  go("s-end");
+  save(pts);
+}
+async function save(pts){
+  try{
+    if(!db||!uid)throw new Error("none");
+    var ref=db.collection("hasil").doc(uid);
+    var cur={};
+    try{var s=await ref.get();if(s.exists)cur=(s.data()||{}).entries||{}}catch(e){}
+    cur["t"+Date.now()]={nama:nama,kelas:kelas,skor:pts,jawaban:ans.slice(),waktu:Date.now()};
+    await ref.set({entries:cur});
+    $("save").textContent="Hasilmu sudah terkirim ke guru ✓";
+  }catch(e){
+    $("save").textContent="Hasil belum bisa dikirim ke guru. Beri tahu gurumu ya.";
+  }
+}
+
+async function openGuru(){
+  go("s-guru");
+  var ok=false;
+  try{ok=usr?await usr.canEdit():false}catch(e){}
+  if(!ok){$("g-note").textContent="Halaman ini hanya untuk guru (pemilik atau editor halaman). Masuk ke akun guru, lalu buka lagi.";$("g-body").classList.add("hide");return}
+  if(!db){$("g-note").textContent="Data belum bisa dimuat. Muat ulang halaman.";return}
+  $("g-note").textContent="Memuat data…";
+  if(unsub)return;
+  var t=setTimeout(function(){$("g-note").textContent="Data lama dimuat. Cek koneksi lalu coba lagi."},10000);
+  unsub=db.collection("hasil").onSnapshot(function(snap){
+    clearTimeout(t);rows=[];
+    snap.docs.forEach(function(d){var e=(d.data()||{}).entries||{};Object.keys(e).forEach(function(k){var r=e[k];r.uid=d.id;r.key=k;rows.push(r)})});
+    rows.sort(function(a,b){return b.waktu-a.waktu});
+    $("g-note").textContent=rows.length?"Hasil terbaru ada di atas.":"Belum ada siswa yang mengerjakan.";
+    $("g-body").classList.remove("hide");drawG();
+  },function(){clearTimeout(t);$("g-note").textContent="Tidak bisa membaca data. Pastikan kamu pemilik atau editor halaman."});
+};
+$("r-guru").onclick=function(){$("pw").value="";$("pw-err").textContent="";go("s-pass")};
+function cekPw(){
+  if($("pw").value==="guru123"){$("pw").value="";openGuru()}
+  else{$("pw-err").textContent="Password salah. Coba lagi."}
+}
+$("pw-ok").onclick=cekPw;
+$("pw").onkeydown=function(e){if(e.key==="Enter")cekPw()};
+$("pw").oninput=function(){$("pw-err").textContent=""};
+document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){
+  filt=b.getAttribute("data-f");
+  document.querySelectorAll("[data-f]").forEach(function(x){x.classList.toggle("on",x===b)});drawG();
+}});
+var pend=null;
+function drawG(){
+  var list=rows.filter(function(r){return filt==="all"||r.kelas===filt});
+  var tot=0,mx=0;list.forEach(function(r){tot+=r.skor;if(r.skor>mx)mx=r.skor});
+  $("g-n").textContent=list.length;
+  $("g-avg").textContent=list.length?Math.round(tot/list.length):0;
+  $("g-max").textContent=mx;
+  var box=$("g-list");box.innerHTML="";
+  list.forEach(function(r){
+    var row=el("div","row"),h=el("div","h"),l=el("span","",r.nama),tg=el("span","tag",r.kelas);
+    l.appendChild(tg);h.appendChild(l);h.appendChild(el("span","",String(r.skor)));row.appendChild(h);
+    row.appendChild(el("div","muted",new Date(r.waktu).toLocaleString("id-ID")));
+    var dt=el("details"),sm=el("summary","","Lihat jawaban");dt.appendChild(sm);
+    Q.forEach(function(d,k){
+      var c=r.jawaban&&r.jawaban[k],right=c===d.a;
+      var a=el("div","ans "+(right?"ok":"bad"));
+      a.appendChild(el("div","",(k+1)+". "+d.q));
+      var b=el("b","",(right?"Benar: ":"Salah: ")+(c==null?"-":d.o[c]));
+      a.appendChild(b);
+      if(!right)a.appendChild(el("div","muted","Jawaban benar: "+d.o[d.a]));
+      dt.appendChild(a);
+    });
+    row.appendChild(dt);
+    var del=el("button","del","Hapus");
+    del.onclick=async function(){
+      var id=r.uid+r.key;
+      if(pend!==id){pend=id;del.textContent="Tekan lagi untuk menghapus";return}
+      pend=null;
+      try{var ref=db.collection("hasil").doc(r.uid),s=await ref.get(),e=(s.data()||{}).entries||{};delete e[r.key];await ref.set({entries:e})}catch(x){del.textContent="Gagal menghapus"}
+    };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
