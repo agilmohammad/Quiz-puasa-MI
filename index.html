@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz Puasa Kelas 4 MI</title>
+<meta name="description" content="Latihan soal puasa Ramadan untuk siswa kelas 4 MI. 10 soal bergambar dengan penjelasan jawaban.">
 <style>
 :root{--bg:#e6f5f1;--card:#fff;--ink:#17352a;--muted:#587068;--line:#cfe3dc;--pri:#12805c;--onpri:#fff;--sun:#f6b93b;--sky:#d4eefa;--ok:#1b7a4a;--okbg:#dff3e7;--bad:#b3392f;--badbg:#fbe4e1;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -121,6 +122,12 @@ summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:.92rem}
     <div class="score" id="fin"></div>
     <p id="msg" style="text-align:center"></p>
     <p class="muted" id="save" style="text-align:center"></p>
+    <div id="kode-box" class="hide">
+      <label for="kode">Kode hasilmu</label>
+      <input id="kode" readonly>
+      <button class="btn alt" id="salin">Salin kode</button>
+      <p class="muted">Tempel kode ini di komentar Padlet, ya.</p>
+    </div>
     <button class="btn" id="again">Main lagi</button>
     <button class="btn ghost" data-back>Selesai</button>
   </div>
@@ -144,6 +151,10 @@ summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:.92rem}
     <div id="g-body" class="hide">
       <div class="kelas" id="g-filter"><button data-f="all" class="on">Semua</button><button data-f="4A">4A</button><button data-f="4B">4B</button></div>
       <div class="stat" style="margin-top:14px"><div><b id="g-n">0</b>pengerjaan</div><div><b id="g-avg">0</b>rata-rata</div><div><b id="g-max">0</b>tertinggi</div></div>
+      <label for="kd">Tempel kode hasil siswa (boleh banyak, pisahkan dengan baris baru)</label>
+      <textarea id="kd" rows="3" style="width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit"></textarea>
+      <button class="btn alt" id="kd-ok">Tampilkan jawaban</button>
+      <div class="err" id="kd-err"></div>
       <div id="g-list" style="margin-top:10px"></div>
     </div>
     <button class="btn ghost" data-back>Kembali</button>
@@ -226,6 +237,7 @@ function finish(){
   $("fin").textContent=pts;
   $("msg").textContent=sc+" dari "+Q.length+" soal benar. "+(pts>=90?"Luar biasa!":pts>=70?"Bagus sekali!":pts>=50?"Cukup baik, ayo belajar lagi.":"Jangan menyerah, coba lagi ya.");
   $("save").textContent="Mengirim hasil ke guru…";
+  $("kode").value=mk(pts);$("kode-box").classList.add("hide");$("salin").textContent="Salin kode";
   go("s-end");
   save(pts);
 }
@@ -239,7 +251,8 @@ async function save(pts){
     await ref.set({entries:cur});
     $("save").textContent="Hasilmu sudah terkirim ke guru ✓";
   }catch(e){
-    $("save").textContent="Hasil belum bisa dikirim ke guru. Beri tahu gurumu ya.";
+    $("save").textContent="Hasil belum terkirim otomatis. Salin kode di bawah dan tempel di komentar Padlet.";
+    $("kode-box").classList.remove("hide");
   }
 }
 
@@ -247,8 +260,8 @@ async function openGuru(){
   go("s-guru");
   var ok=false;
   try{ok=usr?await usr.canEdit():false}catch(e){}
-  if(!ok){$("g-note").textContent="Halaman ini hanya untuk guru (pemilik atau editor halaman). Masuk ke akun guru, lalu buka lagi.";$("g-body").classList.add("hide");return}
-  if(!db){$("g-note").textContent="Data belum bisa dimuat. Muat ulang halaman.";return}
+  if(!ok||!db){$("g-note").textContent="Tempel kode hasil siswa di bawah untuk melihat jawaban mereka.";$("g-body").classList.remove("hide");drawG();return}
+  
   $("g-note").textContent="Memuat data…";
   if(unsub)return;
   var t=setTimeout(function(){$("g-note").textContent="Data lama dimuat. Cek koneksi lalu coba lagi."},10000);
@@ -272,9 +285,24 @@ document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){
   filt=b.getAttribute("data-f");
   document.querySelectorAll("[data-f]").forEach(function(x){x.classList.toggle("on",x===b)});drawG();
 }});
-var pend=null;
+var pend=null,loc=[];
+function mk(pts){var s=[nama.replace(/\|/g," "),kelas,pts,ans.join(""),Date.now()].join("|");return "QP1-"+btoa(unescape(encodeURIComponent(s)))}
+function dec(c){
+  try{
+    if(c.indexOf("QP1-")!==0)return null;
+    var s=decodeURIComponent(escape(atob(c.slice(4)))).split("|");
+    return {nama:s[0],kelas:s[1],skor:+s[2],jawaban:s[3].split("").map(Number),waktu:+s[4],local:true,uid:"l",key:c};
+  }catch(e){return null}
+}
+$("kd-ok").onclick=function(){
+  var ls=$("kd").value.split(/\s+/).filter(Boolean),bad=0;
+  ls.forEach(function(c){var r=dec(c);if(!r){bad++;return}if(!loc.some(function(x){return x.key===c}))loc.push(r)});
+  $("kd-err").textContent=bad?bad+" kode tidak bisa dibaca.":"";
+  $("kd").value="";drawG();
+};
+$("salin").onclick=function(){var k=$("kode");k.select();try{navigator.clipboard.writeText(k.value)}catch(e){try{document.execCommand("copy")}catch(x){}}$("salin").textContent="Tersalin ✓"};
 function drawG(){
-  var list=rows.filter(function(r){return filt==="all"||r.kelas===filt});
+  var list=rows.concat(loc).filter(function(r){return filt==="all"||r.kelas===filt});
   var tot=0,mx=0;list.forEach(function(r){tot+=r.skor;if(r.skor>mx)mx=r.skor});
   $("g-n").textContent=list.length;
   $("g-avg").textContent=list.length?Math.round(tot/list.length):0;
@@ -302,7 +330,7 @@ function drawG(){
       pend=null;
       try{var ref=db.collection("hasil").doc(r.uid),s=await ref.get(),e=(s.data()||{}).entries||{};delete e[r.key];await ref.set({entries:e})}catch(x){del.textContent="Gagal menghapus"}
     };
-    row.appendChild(del);
+    if(!r.local)row.appendChild(del);
     box.appendChild(row);
   });
 }
