@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz Puasa Kelas 4 MI</title>
-<meta name="description" content="Latihan soal puasa Ramadan untuk siswa kelas 4 MI. 10 soal bergambar dengan penjelasan jawaban.">
+<title>Quiz Puasa Kelas III MI</title>
+<meta name="description" content="Latihan soal puasa Ramadan untuk siswa kelas III MI. 10 soal bergambar dengan penjelasan jawaban.">
 <style>
 :root{--bg:#e6f5f1;--card:#fff;--ink:#17352a;--muted:#587068;--line:#cfe3dc;--pri:#12805c;--onpri:#fff;--sun:#f6b93b;--sky:#d4eefa;--ok:#1b7a4a;--okbg:#dff3e7;--bad:#b3392f;--badbg:#fbe4e1;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -82,7 +82,7 @@ summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:.92rem}
       <rect x="0" y="162" width="340" height="8" fill="#0d3a59"/>
     </svg>
     <h1>Quiz Puasa</h1>
-    <p class="muted">Kelas 4 MI. Siapa kamu hari ini?</p>
+    <p class="muted">Kelas III MI. Siapa kamu hari ini?</p>
   </div>
   <div class="roles">
     <button class="role" id="r-siswa"><i>🎒</i>Siswa</button>
@@ -96,7 +96,7 @@ summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:.92rem}
     <label for="nama">Nama lengkap</label>
     <input id="nama" type="text" maxlength="40" autocomplete="off" placeholder="Contoh: Aisyah">
     <label>Kelas</label>
-    <div class="kelas"><button type="button" data-k="4A">4A</button><button type="button" data-k="4B">4B</button></div>
+    <div class="kelas"><button type="button" data-k="III A">III A</button><button type="button" data-k="III B">III B</button></div>
     <div class="err" id="f-err"></div>
     <button class="btn" id="mulai">Mulai quiz</button>
     <button class="btn ghost" data-back>Kembali</button>
@@ -149,7 +149,7 @@ summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:.92rem}
     <h2>Hasil siswa</h2>
     <p class="muted" id="g-note">Memuat data…</p>
     <div id="g-body" class="hide">
-      <div class="kelas" id="g-filter"><button data-f="all" class="on">Semua</button><button data-f="4A">4A</button><button data-f="4B">4B</button></div>
+      <div class="kelas" id="g-filter"><button data-f="all" class="on">Semua</button><button data-f="III A">III A</button><button data-f="III B">III B</button></div>
       <div class="stat" style="margin-top:14px"><div><b id="g-n">0</b>pengerjaan</div><div><b id="g-avg">0</b>rata-rata</div><div><b id="g-max">0</b>tertinggi</div></div>
       <label for="kd">Tempel kode hasil siswa (boleh banyak, pisahkan dengan baris baru)</label>
       <textarea id="kd" rows="3" style="width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit"></textarea>
@@ -164,16 +164,16 @@ summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:.92rem}
 
 <script>
 var Q=[
-{p:"🌙",q:"Hukum puasa di bulan Ramadan bagi muslim yang sudah baligh adalah…",o:["Sunnah","Wajib","Mubah","Haram"],a:1,e:"Puasa Ramadan hukumnya wajib, karena termasuk rukun Islam yang ke-4."},
+{p:"🌙",q:"Hukum puasa di bulan Ramadan bagi muslim yang sudah balig adalah…",o:["Sunah","Wajib","Mubah","Haram"],a:1,e:"Puasa Ramadan hukumnya wajib, karena termasuk rukun Islam yang ke-4."},
 {p:"🌅",q:"Puasa dimulai sejak terbit fajar. Waktu ini disebut waktu…",o:["Subuh","Zuhur","Asar","Isya"],a:0,e:"Puasa dimulai sejak masuk waktu Subuh (terbit fajar)."},
 {p:"🌇",q:"Kita boleh berbuka puasa ketika…",o:["Waktu Zuhur tiba","Matahari terbenam (azan Magrib)","Sudah lapar sekali","Teman sudah berbuka"],a:1,e:"Waktu berbuka adalah saat matahari terbenam, ditandai azan Magrib."},
-{p:"🍚",q:"Makan sahur sebelum puasa hukumnya…",o:["Wajib","Haram","Sunnah","Makruh"],a:2,e:"Sahur hukumnya sunnah dan membawa berkah. Nabi Muhammad SAW menganjurkannya."},
+{p:"🍚",q:"Makan sahur sebelum puasa hukumnya…",o:["Wajib","Haram","Sunah","Makruh"],a:2,e:"Sahur hukumnya sunah dan membawa berkah. Nabi Muhammad saw. menganjurkannya."},
 {p:"🍽️",q:"Mana yang membatalkan puasa?",o:["Menggosok gigi","Makan dan minum dengan sengaja","Berwudu","Tidur siang"],a:1,e:"Makan dan minum dengan sengaja membatalkan puasa. Tiga pilihan lainnya tidak membatalkan."},
 {p:"🤔",q:"Dina lupa, lalu makan roti saat berpuasa. Apa yang harus Dina lakukan?",o:["Puasanya batal","Berhenti makan dan melanjutkan puasa, puasanya tetap sah","Membayar denda","Mengulang puasa besok"],a:1,e:"Makan karena lupa tidak membatalkan puasa. Setelah ingat, Dina langsung berhenti dan melanjutkan puasa."},
-{p:"🌴",q:"Makanan yang disunnahkan untuk berbuka puasa adalah…",o:["Kurma","Permen","Es krim","Keripik"],a:0,e:"Rasulullah SAW berbuka dengan kurma, dan jika tidak ada, dengan air."},
+{p:"🌴",q:"Makanan yang disunahkan untuk berbuka puasa adalah…",o:["Kurma","Permen","Es krim","Keripik"],a:0,e:"Rasulullah saw. berbuka dengan kurma, dan jika tidak ada, dengan air."},
 {p:"🤲",q:"Tujuan utama berpuasa agar kita menjadi orang yang…",o:["Kuat","Kaya","Bertakwa","Terkenal"],a:2,e:"QS. Al-Baqarah ayat 183 menyebut puasa agar kita bertakwa."},
 {p:"💚",q:"Saat berpuasa, kita belajar sifat…",o:["Marah","Sabar","Malas","Pelit"],a:1,e:"Puasa melatih kita sabar menahan lapar, haus, dan emosi, serta jujur dan peduli sesama."},
-{p:"🎉",q:"Hari raya yang kita rayakan setelah selesai puasa Ramadan adalah…",o:["Iduladha","Maulid Nabi","Idulfitri","Isra Mikraj"],a:2,e:"Setelah Ramadan, umat Islam merayakan Idulfitri. Pada hari raya, kita diharamkan berpuasa."}
+{p:"🎉",q:"Hari raya yang kita rayakan setelah selesai puasa Ramadan adalah…",o:["Iduladha","Maulid Nabi","Idulfitri","Isra Mikraj"],a:2,e:"Setelah Ramadan, umat Islam merayakan Idulfitri."}
 ];
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
@@ -197,7 +197,7 @@ $("nama").oninput=function(){$("f-err").textContent=""};
 $("mulai").onclick=function(){
   var n=$("nama").value.trim();
   if(!n){$("f-err").textContent="Tulis namamu dulu ya.";return}
-  if(!kelas){$("f-err").textContent="Pilih kelas 4A atau 4B.";return}
+  if(!kelas){$("f-err").textContent="Pilih kelas III A atau III B.";return}
   nama=n;start();
 };
 function start(){i=0;sc=0;ans=[];go("s-quiz");render()}
@@ -286,17 +286,19 @@ document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){
   document.querySelectorAll("[data-f]").forEach(function(x){x.classList.toggle("on",x===b)});drawG();
 }});
 var pend=null,loc=[];
-function mk(pts){var s=[nama.replace(/\|/g," "),kelas,pts,ans.join(""),Date.now()].join("|");return "QP1-"+btoa(unescape(encodeURIComponent(s)))}
+try{loc=JSON.parse(localStorage.getItem("qp3loc")||"[]")}catch(e){loc=[]}
+function sv(){try{localStorage.setItem("qp3loc",JSON.stringify(loc))}catch(e){}}
+function mk(pts){var s=[nama.replace(/\|/g," "),kelas,pts,ans.join(""),Date.now()].join("|");return "QP3-"+btoa(unescape(encodeURIComponent(s)))}
 function dec(c){
   try{
-    if(c.indexOf("QP1-")!==0)return null;
+    if(c.indexOf("QP3-")!==0)return null;
     var s=decodeURIComponent(escape(atob(c.slice(4)))).split("|");
     return {nama:s[0],kelas:s[1],skor:+s[2],jawaban:s[3].split("").map(Number),waktu:+s[4],local:true,uid:"l",key:c};
   }catch(e){return null}
 }
 $("kd-ok").onclick=function(){
   var ls=$("kd").value.split(/\s+/).filter(Boolean),bad=0;
-  ls.forEach(function(c){var r=dec(c);if(!r){bad++;return}if(!loc.some(function(x){return x.key===c}))loc.push(r)});
+  ls.forEach(function(c){var r=dec(c);if(!r){bad++;return}if(!loc.some(function(x){return x.key===c}))loc.push(r)});sv();
   $("kd-err").textContent=bad?bad+" kode tidak bisa dibaca.":"";
   $("kd").value="";drawG();
 };
@@ -328,9 +330,10 @@ function drawG(){
       var id=r.uid+r.key;
       if(pend!==id){pend=id;del.textContent="Tekan lagi untuk menghapus";return}
       pend=null;
+      if(r.local){loc=loc.filter(function(x){return x.key!==r.key});sv();drawG();return}
       try{var ref=db.collection("hasil").doc(r.uid),s=await ref.get(),e=(s.data()||{}).entries||{};delete e[r.key];await ref.set({entries:e})}catch(x){del.textContent="Gagal menghapus"}
     };
-    if(!r.local)row.appendChild(del);
+    row.appendChild(del);
     box.appendChild(row);
   });
 }
